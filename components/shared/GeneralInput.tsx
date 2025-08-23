@@ -3,7 +3,6 @@ import {
   DatePicker,
   Form,
   Input,
-  InputNumber,
   Select,
   Upload,
   Rate,
@@ -12,12 +11,20 @@ import {
   Radio,
   Switch,
 } from "antd";
-import { Controller, FieldError } from "react-hook-form";
-import { InboxOutlined } from "@ant-design/icons";
+import {
+  Control,
+  Controller,
+  ControllerRenderProps,
+  FieldError,
+  FieldValues,
+  Path,
+} from "react-hook-form";
+import Image from "next/image";
+import { SizeType } from "antd/es/config-provider/SizeContext";
 
 const { Dragger } = Upload;
 
-interface GeneralInputProps {
+interface GeneralInputProps<T extends FieldValues = FieldValues> {
   type:
     | "text"
     | "number"
@@ -32,51 +39,60 @@ interface GeneralInputProps {
     | "radio"
     | "switch";
   name: string;
-  label: string;
+  size?: "small" | "medium" | "large";
+  label?: string;
   placeholder?: string;
   options?: { value: string | number; label: string }[];
-  control: any;
-  rules?: any;
-  defaultValue?: any;
+  control: Control<T>;
+  defaultValue?: unknown;
   error?: FieldError;
+  uploadLabel?: string;
 }
 
-const GeneralInput = ({
+function GeneralInput<T extends FieldValues>({
   type,
   name,
+  size,
   label,
   placeholder,
   options,
   control,
-  rules,
   defaultValue,
   error,
-}: GeneralInputProps) => {
-  const renderInput = (field: any) => {
+  uploadLabel,
+}: GeneralInputProps<T>) {
+  const renderInput = (field: ControllerRenderProps<FieldValues, string>) => {
     switch (type) {
       case "text":
-        return <Input size="large" {...field} placeholder={placeholder} />;
       case "number":
         return (
-          <InputNumber
-            size="large"
+          <Input
+            size={size ? (size as SizeType) : "large"}
             {...field}
             placeholder={placeholder}
-            style={{ width: "100%" }}
           />
         );
+
       case "textarea":
         return (
-          <Input.TextArea size="large" {...field} placeholder={placeholder} />
+          <Input.TextArea
+            size={size ? (size as SizeType) : "large"}
+            {...field}
+            placeholder={placeholder}
+          />
         );
       case "password":
         return (
-          <Input.Password size="large" {...field} placeholder={placeholder} />
+          <Input.Password
+            size={size ? (size as SizeType) : "large"}
+            {...field}
+            placeholder={placeholder}
+          />
         );
       case "select":
         return (
           <Select
-            size="large"
+            size={size ? (size as SizeType) : "large"}
             {...field}
             placeholder={placeholder}
             options={options}
@@ -85,28 +101,27 @@ const GeneralInput = ({
       case "date":
         return (
           <DatePicker
-            size="large"
+            size={size ? (size as SizeType) : "large"}
             {...field}
             placeholder={placeholder}
             style={{ width: "100%" }}
           />
         );
       case "file":
+        console.log(field);
         return (
           <Dragger
             {...field}
+            // defaultFileList={[field.value]}
             name="file"
             multiple={false}
             beforeUpload={() => false} // Prevent auto upload
           >
-            <p className="ant-upload-drag-icon">
-              <InboxOutlined />
+            <p className="ant-upload-drag-icon w-full flex items-center justify-center">
+              <Image src={"/icons/image.svg"} width={22} height={22} alt="" />
             </p>
-            <p className="ant-upload-text">
-              Click or drag file to this area to upload
-            </p>
-            <p className="ant-upload-hint">
-              Support for a single or bulk upload.
+            <p className="self-stretch text-[color:var(--Neutral-500,#737373)] text-center text-xs font-bold leading-[140%]">
+              {uploadLabel ? uploadLabel : "Upload a file"}
             </p>
           </Dragger>
         );
@@ -129,7 +144,13 @@ const GeneralInput = ({
       case "switch":
         return <Switch {...field} />;
       default:
-        return <Input size="large" {...field} placeholder={placeholder} />;
+        return (
+          <Input
+            size={size ? (size as SizeType) : "large"}
+            {...field}
+            placeholder={placeholder}
+          />
+        );
     }
   };
 
@@ -137,18 +158,19 @@ const GeneralInput = ({
     <Form.Item
       validateStatus={error ? "error" : ""}
       help={error?.message}
-      className="flex flex-col gap-2"
+      className="!mb-0"
     >
-      <label className="input-label">{label}</label>
+      <label className="input-label inline-block mb-2">{label}</label>
       <Controller
-        name={name}
+        name={name as Path<T>}
         control={control}
-        rules={rules}
-        defaultValue={defaultValue}
-        render={({ field }) => renderInput(field)}
+        // defaultValue={defaultValue as T[Path<T>]}
+        render={({ field }) =>
+          renderInput(field as ControllerRenderProps<FieldValues, string>)
+        }
       />
     </Form.Item>
   );
-};
+}
 
 export default GeneralInput;

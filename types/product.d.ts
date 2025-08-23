@@ -46,4 +46,18 @@ type Product = {
   id: string;
   rating_average: number;
   rating_quantity: number;
+  variants: Variant[];
+};
+
+type Variant = {
+  id: string;
+  productId: string;
+  price: number;
+  sku: string;
+  stock: number;
+  image: string;
+  attributes: {
+    name: "Color" | "Size";
+    value: string;
+  }[];
 };

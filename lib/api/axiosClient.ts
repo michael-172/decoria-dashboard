@@ -2,9 +2,6 @@ import axios, { AxiosError, AxiosInstance, AxiosResponse } from "axios";
 
 const axiosClient: AxiosInstance = axios.create({
   baseURL: `${process.env.NEXT_PUBLIC_API_URL}/admin`,
-  headers: {
-    "Content-Type": "application/json",
-  },
 });
 
 // Request Interceptor
@@ -41,9 +38,12 @@ axiosClient.interceptors.response.use(
     ) {
       // Handle unauthorized: redirect to login
       window.location.href = "/login";
+      document.cookie =
+        "token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
     } else if (error.response?.status === 500) {
       console.error("Server error:", error.message);
     }
+
     return Promise.reject(error.response?.data || error.message);
   }
 );

@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-
+@plugin './hero.ts';
+/* Note: You may need to change the path to fit your project structure */
+@source '../node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}';
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -123,7 +125,62 @@
   }
 }
 
+html {
+  scroll-behavior: smooth;
+}
 
 .input-label{
   @apply text-[color:var(--Dark-Grey,#323130)] text-sm font-bold leading-[150%]
+}
+
+.page-header{
+  @apply text-[#2A2A2A] text-2xl font-semibold leading-[130%]
+}
+
+.sales-target-box{
+  @apply flex w-[558px] max-w-full h-[155px] p-5 flex-col items-start gap-4 border border-[color:var(--Neutral-100,#E7E7E7)] [background:#FFF] rounded-3xl border-solid
+}
+
+.sales-target-header{
+  @apply text-[color:var(--Neutral-800,#454545)] text-base font-semibold leading-[130%]
+}
+
+.sales-target-label{
+  @apply text-[color:var(--Neutral-500,#737373)] text-xs font-normal leading-[140%]
+}
+
+.sales-target-value{
+  @apply text-[color:var(--Neutral-800,#454545)]  text-base font-semibold leading-[130%]
+}
+
+.custom-handle::after,.custom-handle {
+  @apply !size-[30px] mt-[-1px]; 
+}
+
+
+.dashboard-chart1{
+  @apply flex p-4 lg:p-5 h-[323px] lg:h-[342px] flex-col items-center gap-6 flex-[1_0_0] self-stretch border border-[color:var(--Neutral-100,#E7E7E7)] [background:#FFF] rounded-3xl border-solid;
+} 
+
+.statistics-card{
+  @apply flex w-full h-[151px] p-5 flex-col justify-between items-start border border-[color:var(--Neutral-100,#E7E7E7)] [background:#FFF] rounded-[20px] border-solid
+}
+
+.increase-your-sales{
+  @apply flex flex-col  h-[220px] justify-start items-start gap-4 self-stretch [background:linear-gradient(150deg,#5A4AFF_17.1%,rgba(40,24,209,0.87)_81.75%)] p-6 rounded-[20px];
+}
+
+.increase-your-sales .title{
+    @apply text-white text-3xl font-semibold leading-[130%]
+}
+
+.increase-your-sales .description{
+    @apply self-stretch text-white text-sm font-normal leading-[150%]
+}
+
+.reusable-table table  th{
+  @apply  border-b-[color:var(--Neutral-100,#E7E7E7)] [background:var(--Neutral-50,#F6F6F6)] p-3.5 border-b border-solid
+}
+.reusable-table table tbody tr{
+  @apply  !p-3 h-[60px] 
 }

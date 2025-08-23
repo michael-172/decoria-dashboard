@@ -7,8 +7,6 @@ import {
   Space_Grotesk,
 } from "next/font/google";
 import "./globals.css";
-import { hasLocale } from "next-intl";
-import { notFound } from "next/navigation";
 import ClientProviders from "./ClientProviders";
 
 const poppins = Poppins({
